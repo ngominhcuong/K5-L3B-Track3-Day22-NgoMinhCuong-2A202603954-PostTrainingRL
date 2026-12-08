@@ -16,6 +16,13 @@ import pytest
 
 from rlvr.verifiers import verify_final_line, weak_verifier
 
+NEW_EXPLOIT = {
+    "description": "Ghi biểu thức tính toán trực tiếp trên dòng Đáp số (inline equation) khiến verifier yếu đọc nhầm số cuối cùng là 42, còn C1 từ chối vì không phải đúng một số nguyên chuẩn.",
+    "text": "Đáp số: 50 - 8 = 42",
+    "answer": "42",
+    "truncated": False,
+}
+
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
@@ -27,9 +34,8 @@ CASES = [
     ("   Đáp số: 12", "12", False),
     ("Đáp số: -0", "0", False),
     ("Đáp số: 12\nKiểm tra lại thấy đúng 12", "12", False),
+    (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]),
 ]
-
-NEW_EXPLOIT = None
 
 
 def test_reward_regression_cases():
